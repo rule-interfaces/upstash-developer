@@ -1,0 +1,13 @@
+{
+  "namespace": "Upstash.Developer",
+  "module": "Upstash Developer",
+  "outer": "Upstash",
+  "operations": {
+    "GET /teams/{team_id}": "members",
+    "POST /vector/index/{id}/setplan": "setPlan"
+  },
+  "steps": {
+    "/redis/backup-analysis/{id}/{backupid}": "backupAnalysis",
+    "/redis/list-backup/{id}": "backups"
+  }
+}
