@@ -1,7 +1,7 @@
 public import Upstash
 
 extension Upstash.Developer {
-    @frozen public struct Key: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Key: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
