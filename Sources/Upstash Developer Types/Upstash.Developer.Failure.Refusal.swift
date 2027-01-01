@@ -40,13 +40,13 @@ extension Upstash.Developer.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try String.coder.serialize(reason, into: &text)
+            text = try String.coder.serialize(reason)
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
