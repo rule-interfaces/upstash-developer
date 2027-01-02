@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+`swift run --traits Generator "Upstash Developer Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Upstash Developer` (library)
@@ -529,5 +533,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/openapi.yaml` is Upstash's own description, 64 operations, copied from [upstash/docs](https://github.com/upstash/docs/blob/30105c07a80e/devops/developer-api/openapi.yaml) with 37 lines indented further and nothing else changed. It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Upstash, which neither makes nor endorses it.
-
-`swift run --traits Generator "Upstash Developer Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
