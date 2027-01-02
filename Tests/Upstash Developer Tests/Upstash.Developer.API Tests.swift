@@ -14,7 +14,7 @@ extension `Upstash.Developer.API Tests` {
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String) -> Upstash.Developer.Path {
         Upstash.Developer.Path(
             Upstash.Developer.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
@@ -24,7 +24,7 @@ extension `Upstash.Developer.API Tests` {
     }
 
     static func json(_ text: Swift.String) throws -> JSON {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try JSON.coder.parse(bytes.span)
     }
 

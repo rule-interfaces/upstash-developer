@@ -21,7 +21,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"team_id":"95849b27","team_name":"test_team_name","copy_cc":true}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"team_id":"95849b27","team_name":"test_team_name","copy_cc":true}"#))
             }
             let client = try Upstash.Developer.client(email: try Email.Address("user@example.com"), key: "key", over: network)
             let team = try await Upstash.Developer.Path(Upstash.Developer.API(over: client)).team.create(teamName: "test_team_name", copyCc: true)
@@ -32,7 +32,7 @@
             #expect(request.target.reference == "https://api.upstash.com/v2/team")
             #expect(request.headers[.authorization].map(\.text) == ["Basic dXNlckBleGFtcGxlLmNvbTprZXk="])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"team_name":"test_team_name","copy_cc":true}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"team_name":"test_team_name","copy_cc":true}"#)
         }
     }
 #endif

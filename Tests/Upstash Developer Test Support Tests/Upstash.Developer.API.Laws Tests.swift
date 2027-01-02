@@ -14,7 +14,7 @@ extension `Upstash.Developer.API.Laws Tests` {
         let call: Upstash.Developer.API.Call = .team(.delete(.init(id: "95849b27")))
         let api = Upstash.Developer.API(sending: { request in
             guard request.target.reference == "/v2/team/95849b27" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #""OK""#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #""OK""#))
         })
 
         #expect(try Upstash.Developer.API.router.request(for: call).target.reference == "/v2/team/95849b27")
